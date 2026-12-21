@@ -1,0 +1,16 @@
+# Push this public release to the central Registrar (push-based Registrar, Zee locked Dec 21 2026).
+# One repository_dispatch per published release; the Registrar runs once for it and acknowledges it at
+# https://github.com/ZeeCreations/shared-workflows/tree/registry/acks/roomperfect
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: roomperfect
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
